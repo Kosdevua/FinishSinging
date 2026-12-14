@@ -20,9 +20,11 @@ export function usePlayer() {
   }, [])
   const pause = useCallback(() => { audioRef.current?.pause(); setIsPlaying(false) }, [])
   const selectTrack = useCallback((index, autoplay = true) => {
-    setCurrentIndex((index + tracks.length) % tracks.length); setCurrentTime(0); setError('')
+    const nextIndex = (index + tracks.length) % tracks.length
+    if (nextIndex === currentIndex && audioRef.current) audioRef.current.currentTime = 0
+    setCurrentIndex(nextIndex); setCurrentTime(0); setError('')
     if (autoplay) setIsPlaying(true)
-  }, [])
+  }, [currentIndex])
   const next = useCallback(() => {
     const index = shuffle ? Math.floor(Math.random() * tracks.length) : (currentIndex + 1) % tracks.length
     selectTrack(index, true)
@@ -41,8 +43,13 @@ export function usePlayer() {
     const audio = audioRef.current
     if (!audio) return
     audio.load()
-    if (isPlaying) audio.play().catch(() => { setIsPlaying(false); setError('Не вдалося відтворити трек. Перевірте аудіофайл і спробуйте ще раз.') })
   }, [currentIndex])
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (!isPlaying) { audio.pause(); return }
+    audio.play().catch(() => { setIsPlaying(false); setError('Не вдалося відтворити трек. Перевірте аудіофайл і спробуйте ще раз.') })
+  }, [currentIndex, isPlaying])
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
