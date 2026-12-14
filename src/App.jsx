@@ -1,17 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
-import { AudioLines } from 'lucide-react'
+import { useEffect } from 'react'
 import { tracks } from './data/tracks'
 import { usePlayer } from './hooks/usePlayer'
-import SearchBar from './components/SearchBar'
 import TrackList from './components/TrackList'
 import Player from './components/Player'
 
 export default function App() {
   const player = usePlayer()
-  const [query, setQuery] = useState('')
-  const visibleTracks = useMemo(() => tracks
-    .map((track, originalIndex) => ({ track, originalIndex }))
-    .filter(({ track }) => `${track.title} ${track.artist}`.toLocaleLowerCase('uk').includes(query.toLocaleLowerCase('uk').trim())), [query])
 
   useEffect(() => {
     const onKey = e => {
@@ -29,10 +23,9 @@ export default function App() {
   return <div className="app-shell">
     <audio ref={player.audioRef} src={player.currentTrack.src} preload="metadata" aria-label="Аудіоплеєр"/>
     <main className="playlist-page">
-      <header className="page-heading"><a className="brand" href="#playlist" aria-label="Доспівай знайомі пісні"><AudioLines size={21}/><span>доспівай знайомі пісні</span></a></header>
+      <header className="page-heading"><a className="brand" href="#playlist" aria-label="Доспівай знайомі пісні"><span>доспівай знайомі пісні</span></a></header>
       <section id="playlist" className="playlist-section" aria-label="Список треків">
-        <div className="playlist-top"><h1>Список треків</h1><SearchBar value={query} onChange={setQuery}/></div>
-        <TrackList tracks={visibleTracks} currentIndex={player.currentIndex} isPlaying={player.isPlaying} onSelect={player.selectTrack}/>
+        <TrackList tracks={tracks} currentIndex={player.currentIndex} isPlaying={player.isPlaying} onSelect={player.selectTrack}/>
       </section>
     </main>
     <Player player={player}/>

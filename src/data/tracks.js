@@ -6,7 +6,7 @@ const items = [
   ["Man’s Not Hot",'Big Shaq','Man’s Not Hot','04.mp3'],
   ['Musica','Fly Project','Musica','05.mp3'],
   ['Get Low','Lil Jon & The East Side Boyz','Kings of Crunk','06.mp3'],
-  ['Вигл вигл вигл','Вигл вигл вигл','Танцювальні хіти','07.mp3'],
+  ['Wiggle','Jason Derulo feat. Snoop Dogg','Wiggle','07.mp3'],
   ['Sexy And I Know It','LMFAO','Sorry for Party Rocking','08.mp3'],
   ['Without Me','Eminem','The Eminem Show','09.mp3'],
   ['We No Speak Americano','Yolanda Be Cool & DCUP','Ladies & Mentalmen','10.mp3'],
