@@ -28,7 +28,7 @@ export default function App() {
         <TrackList tracks={tracks} currentIndex={player.currentIndex} isPlaying={player.isPlaying} onSelect={player.selectTrack}/>
       </section>
     </main>
-    <Player player={player}/>
+    {player.hasSelectedTrack && <Player player={player}/>}
     {player.error && <div role="alert" className="fixed bottom-[108px] right-5 z-[60] flex max-w-[min(460px,calc(100vw-32px))] items-center gap-2.5 rounded-lg border border-[#394035] bg-[#191d18] px-3.5 py-3 text-[11px] text-[#d9ded4] shadow-[0_10px_35px_#0008] max-[760px]:bottom-[116px]">{player.error}<button className="shrink-0 border-0 bg-transparent text-[10px] text-[#f04463]" onClick={() => player.play()}>Спробувати ще</button></div>}
   </div>
 }

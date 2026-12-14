@@ -4,6 +4,7 @@ import { tracks } from '../data/tracks'
 export function usePlayer() {
   const audioRef = useRef(null)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [hasSelectedTrack, setHasSelectedTrack] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -21,6 +22,7 @@ export function usePlayer() {
   const pause = useCallback(() => { audioRef.current?.pause(); setIsPlaying(false) }, [])
   const selectTrack = useCallback((index, autoplay = true) => {
     const nextIndex = (index + tracks.length) % tracks.length
+    setHasSelectedTrack(true)
     if (nextIndex === currentIndex && audioRef.current) audioRef.current.currentTime = 0
     setCurrentIndex(nextIndex); setCurrentTime(0); setError('')
     if (autoplay) setIsPlaying(true)
@@ -66,7 +68,7 @@ export function usePlayer() {
     return () => { audio.removeEventListener('timeupdate', onTime); audio.removeEventListener('loadedmetadata', onDuration); audio.removeEventListener('error', onError); audio.removeEventListener('ended', onEnded) }
   }, [currentIndex, next, repeat, shuffle])
 
-  return { audioRef, currentTrack, currentIndex, isPlaying, currentTime, duration, volume, muted, shuffle, repeat, error,
+  return { audioRef, currentTrack, currentIndex, isPlaying, hasSelectedTrack, currentTime, duration, volume, muted, shuffle, repeat, error,
     play, pause, next, previous, selectTrack, seek: value => { if (audioRef.current) audioRef.current.currentTime = value },
     setVolume, toggleMute: () => setMuted(v => !v), toggleShuffle: () => setShuffle(v => !v),
     cycleRepeat: () => setRepeat(v => v === 'off' ? 'all' : v === 'all' ? 'one' : 'off') }
