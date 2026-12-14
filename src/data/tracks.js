@@ -14,11 +14,10 @@ const items = [
   ['Right Now (Na Na Na)','Akon','Freedom','12.mp3'],
   ['Pump It','The Black Eyed Peas','Monkey Business','13.mp3'],
   ['Gasolina','Daddy Yankee','Barrio Fino','14.mp3'],
-  ['Gasolina (дует)','Daddy Yankee','Barrio Fino — дует','15.mp3'],
   ['Shots','LMFAO ft. Lil Jon','Sorry for Party Rocking','16.mp3'],
   ['Baby','Justin Bieber ft. Ludacris','My World 2.0','17.mp3'],
   ['Dame Un Grrr','Kate Linn','Dame Un Grrr','18.mp3'],
-  ['Go','The Chemical Brothers','Born in the Echoes','19.m4a'],
+  ['Go','The Chemical Brothers','Born in the Echoes','19.mp3'],
   ['Mundian To Bach Ke','Panjabi MC','Legalised','20.mp3'],
 ]
 export const tracks = items.map(([title, artist, album, file], i) => ({
